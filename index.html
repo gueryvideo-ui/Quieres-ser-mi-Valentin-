@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín? ❤️</title>
+    <style>
+        body {
+            background-color: #ffe6f2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 5px solid #ffb3d9;
+            max-width: 90%;
+        }
+
+        h1 {
+            color: #ff4d94;
+            font-size: 2rem;
+        }
+
+        .gif-container img {
+            width: 180px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #siBtn {
+            background-color: #ff4d94;
+            color: white;
+            z-index: 100; /* Para que siempre esté por encima */
+        }
+
+        #noBtn {
+            background-color: #cccccc;
+            color: white;
+            position: relative;
+        }
+
+        #mensajeFinal {
+            display: none;
+            color: #ff1a75;
+        }
+
+        .img-final {
+            width: 250px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="gif-container">
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueW9oZ3M0bmh0Z3M0bmh0Z3M0bmh0Z3M0bmh0Z3M0bmh0ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" alt="Gatito">
+        </div>
+        <h1>¿Quieres ser mi San Valentín, Katy? ✨💖</h1>
+        
+        <div class="buttons">
+            <button id="siBtn" onclick="aceptar()">¡SÍ!</button>
+            <button id="noBtn" onmouseover="moverBoton(this)" onclick="moverBoton(this)">No</button>
+        </div>
+    </div>
+
+    <div id="mensajeFinal">
+        <h1>¡SABÍA QUE DIRÍAS QUE SÍ! 😍🌹</h1>
+        <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueW9oZ3M0bmh0Z3M0bmh0Z3M0bmh0Z3M0bmh0Z3M0bmh0ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4u8mYYUiMKdJ/giphy.gif" class="img-final">
+        <p style="font-size: 1.5rem; font-weight: bold;">Te quiero mucho Katy ❤️</p>
+    </div>
+
+    <script>
+        let escalaSi = 1;
+
+        function moverBoton(boton) {
+            // Movimiento aleatorio
+            const x = Math.random() * (window.innerWidth - boton.offsetWidth);
+            const y = Math.random() * (window.innerHeight - boton.offsetHeight);
+            
+            boton.style.position = "absolute";
+            boton.style.left = x + "px";
+            boton.style.top = y + "px";
+
+            // El botón SÍ crece
+            escalaSi += 0.5;
+            document.getElementById('siBtn').style.transform = `scale(${escalaSi})`;
+        }
+
+        function aceptar() {
+            document.getElementById('mainContainer').style.display = 'none';
+            document.getElementById('mensajeFinal').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
